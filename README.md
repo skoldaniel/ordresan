@@ -11,6 +11,7 @@ Ett ordspel i stil med Duolingo för elever som behöver tydlighet och repetitio
 | `resor/01-weather.js` … | En resa: ord, bilder, uppgifter, kodord | När du gör nya övningar |
 | `resor/MALL.js` | Mall att kopiera för en ny resa | Aldrig |
 | `elever.js` | Elever och vilka resor de har | När du får en ny elev |
+| `extra/moon3.js` … | Extraövningar som öppnas med en kod | När du gör en extraövning |
 
 ## Lägga upp på GitHub (en gång)
 
@@ -28,6 +29,18 @@ Ett ordspel i stil med Duolingo för elever som behöver tydlighet och repetitio
 4. Ladda upp de ändrade filerna på GitHub (**Add file → Upload files**, samma namn ersätter de gamla).
 
 Elevens länk är densamma, och det eleven redan har klarat ligger kvar.
+
+## Extraövningar med kod
+
+En extraövning är en resa som eleven öppnar genom att skriva en kod. Den används till exempel för träning som är anpassad för en viss elev.
+
+- Lägg filen i mappen `extra/`. **Koden är filnamnet**: `extra/moon3.js` öppnas med koden `MOON3`.
+- Filen har samma format som resorna (se `resor/MALL.js`), men den behöver inget `id` och ska **inte** stå i `resor.js`. Index-sidan behöver inte ändras.
+- Eleven skriver koden i rutan "Har du en kod?" på startsidan, eller trycker på **Skriv kod** högst upp. Det spelar ingen roll om koden skrivs med stora eller små bokstäver, och mellanslag tas bort.
+- Direktlänk till en övning: `https://DITTNAMN.github.io/ordresan/#kod-moon3`
+- Extraövningar som eleven har öppnat syns under **Alla resor**, så eleven kan fortsätta där hen slutade.
+- Reserv: finns ingen `extra/KOD.js` men en `extra/KOD.html`, öppnas den sidan i stället. Det fungerar bara på GitHub, inte när du öppnar filerna direkt från din dator.
+- Använd filnamn med bara små bokstäver och siffror. Välj ett kort ord plus en siffra, och undvik bokstäver som är lätta att blanda ihop (b/d, p/q).
 
 ## Elever
 

@@ -100,6 +100,10 @@ h1,h2{font-family:var(--d);font-weight:600;margin:0;line-height:1.1;text-wrap:ba
 .win{font-family:var(--d);font-size:clamp(48px,14vw,84px);letter-spacing:.12em;color:var(--acc)}
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;width:100%;margin-top:10px}
 .who .btn{font-size:24px;min-height:72px}
+.codeform{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;width:100%}
+.codeform .write{text-transform:uppercase;width:min(100%,300px)}
+.codebox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;width:100%;margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.sec{font-family:var(--d);font-size:22px;margin:22px 0 0}
 @media(max-width:520px){.stop:nth-child(n){transform:none}.dot{width:72px;height:72px}.opt .ic{width:70px;height:70px}.slot{width:44px}.code span{width:44px;height:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -155,22 +159,25 @@ let who, my, st, picked=false, warn=[];
 function start(){
   const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if(h==="larare") return renderTeacher();
+  if(h.startsWith("kod-")) { const c=norm(h.slice(4)); boot(IDS.length?"kod:"+c:"alla",true); return openCode(c) }
   if(!IDS.length) return boot("alla");
   if(EL[h]) return boot(h);
   app.innerHTML = `<div class="center"><h1 style="font-size:40px;color:var(--acc)">Ordresan</h1>
     <h2>Vem är du? ${spk("Vem är du? Klicka på ditt namn.","sv")}</h2>
-    <div class="who">${IDS.map(id=>`<button class="btn" data-w="${esc(id)}">${esc(EL[id].namn||id)}</button>`).join("")}</div></div>`;
+    <div class="who">${IDS.map(id=>`<button class="btn" data-w="${esc(id)}">${esc(EL[id].namn||id)}</button>`).join("")}</div>
+    ${codeForm()}</div>`;
   app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{picked=true;boot(b.dataset.w)});
+  bindCodeForm(c=>{picked=true;boot("kod:"+c,true);openCode(c)});
 }
 window.addEventListener("hashchange",()=>{picked=false;start()});
 
-const listFor = id => ((EL[id] && EL[id].resor) || O.resor.map(r=>r.id)).map(x=>{const r=O.resor.find(r=>r.id===x); if(!r) warn.push(`${EL[id]?EL[id].namn||id:id}: resan "${x}" finns inte (kolla elever.js).`); return r}).filter(Boolean);
+const listFor = id => id.startsWith("kod:") ? [] : ((EL[id] && EL[id].resor) || O.resor.map(r=>r.id)).map(x=>{const r=O.resor.find(r=>r.id===x); if(!r) warn.push(`${EL[id]?EL[id].namn||id:id}: resan "${x}" finns inte (kolla elever.js).`); return r}).filter(Boolean);
 const stateFor = id => { const s={done:{},won:{},big:false,read:true}; try{Object.assign(s,JSON.parse(localStorage.getItem("ordresan:"+id)||"{}"))}catch(e){} return s };
 const saveFor = (id,s) => {try{localStorage.setItem("ordresan:"+id,JSON.stringify(s))}catch(e){}};
-function boot(id){
+function boot(id,quiet){
   who = id; warn = [];
-  my = listFor(id); st = stateFor(id);
-  home();
+  my = listFor(id); st = stateFor(id); st.extra = st.extra || {};
+  if(!quiet) home();
 }
 const save = ()=>saveFor(who,st);
 function check(r){ // hittar ord som saknas i ord-listan
@@ -199,6 +206,38 @@ function importCode(v,list,s){
   return true;
 }
 
+/* ---------- extraövningar via kod: extra/KOD.js (eller extra/KOD.html) ---------- */
+const norm = v => String(v).toLowerCase().replace(/[^a-z0-9-]/g,"");
+const XC = {}; let XR = null;
+const codeForm = (big) => `<div class="codebox"><h2 style="font-size:24px">Har du en kod? ${spk("Har du en kod? Skriv den här.","sv")}</h2>
+  <form class="codeform" id="cf"><input class="write" id="ci" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="Kod"><button class="btn">Öppna</button></form>
+  <div class="fmsg" id="cm" style="min-height:30px;color:var(--bad)"></div></div>`;
+function bindCodeForm(go){
+  $("#cf").onsubmit=e=>{e.preventDefault(); const c=norm($("#ci").value); if(c) go(c)};
+}
+function codeFail(text){
+  if($("#cm")) { $("#cm").textContent=text; say(text,"sv"); return }
+  msg(`<h2>Hoppsan!</h2><p>${esc(text)}</p><button class="btn" id="hm">Till start</button>`); say(text,"sv");
+  $("#hm").onclick=()=>{location.hash="";start()};
+}
+async function openCode(c){
+  let r = XC[c];
+  if(!r){
+    const orig = O.add; let got = null; O.add = x => { got = x };
+    try{ await load(`extra/${c}.js`) }
+    catch(e){
+      O.add = orig;
+      try{ const res = await fetch(`extra/${c}.html`,{method:"HEAD"}); if(res.ok){ location.href = `extra/${c}.html`; return } }catch(e2){}
+      return codeFail("Den koden finns inte. Kolla bokstäverna eller fråga din lärare.");
+    }
+    O.add = orig;
+    if(!got || !got.stopp || !got.kod) return codeFail("Det är något fel i övningen. Fråga din lärare.");
+    got.id = "x-"+c; got.titel = got.titel || c.toUpperCase(); XC[c] = r = got;
+  }
+  st.extra[c] = r.titel; save();
+  XR = r; renderMap(-1);
+}
+
 /* ---------- start: gå direkt till aktuell resa ---------- */
 function home(){
   applyBig(); if(can) speechSynthesis.cancel();
@@ -208,12 +247,14 @@ function home(){
 function header(sub){
   return `<header class="top"><h1>Ordresan<small>${sub}</small></h1><div class="tg">
     <button class="chip" id="tTrips">Alla resor</button>
+    <button class="chip" id="tCode">Skriv kod</button>
     <button class="chip" id="tBig" aria-pressed="${!!st.big}">Större text</button>
     <button class="chip" id="tRead" aria-pressed="${!!st.read}">Läs upp</button>
     ${picked?`<button class="chip" id="tWho">Byt elev</button>`:""}</div></header>`;
 }
 function bindHeader(again){
   $("#tTrips").onclick=renderTrips;
+  $("#tCode").onclick=renderCode;
   $("#tBig").onclick=()=>{st.big=!st.big;save();applyBig();again()};
   $("#tRead").onclick=()=>{st.read=!st.read;save();again()};
   if($("#tWho")) $("#tWho").onclick=()=>{picked=false;start()};
@@ -225,10 +266,12 @@ function renderTeacher(){
     return `<div class="note" style="margin-top:12px"><h2 style="font-size:24px">${esc(EL[id]?EL[id].namn||id:"Alla elever")}</h2>
       ${IDS.length?`<p style="margin:4px 0">Elevens länk: <code>${esc(location.href.split("#")[0])}#${esc(id)}</code></p>`:""}
       <p style="margin:4px 0">${list.map(r=>`${esc(r.titel)}: ${s.won[r.id]?"<b>klar</b>":`${doneN(r,s)} av ${r.stopp.length} stopp`}`).join(" · ")}</p>
+      ${s.extra&&Object.keys(s.extra).length?`<p style="margin:4px 0">Extraövningar: ${Object.entries(s.extra).map(([c,t])=>`${esc(t)} (${esc(c.toUpperCase())}) ${s.won["x-"+c]?"<b>klar</b>":`${s.done["x-"+c]||0} stopp`}`).join(" · ")}</p>`:""}
       <p style="margin:4px 0">Framstegskod: <span class="pc">${exportCode(list,s)}</span></p>
       <p style="margin:4px 0"><input data-imp="${esc(id)}" aria-label="Framstegskod" placeholder="t.ex. K3-B"> <button class="btn ghost" data-impb="${esc(id)}">Läs in kod</button>
         <button class="btn ghost" data-rs="${esc(id)}">Börja om</button> <span data-m="${esc(id)}"></span></p></div>`}).join("");
   app.innerHTML = `<header class="top"><h1>Ordresan<small>För läraren</small></h1></header>
+    <p class="hint">Extraövningar ligger i mappen <b>extra/</b>. Koden är filnamnet utan .js, t.ex. extra/moon3.js = koden MOON3. Testlänk: <code>#kod-moon3</code>.</p>
     <p class="hint">Framstegen sparas i webbläsaren på den här datorn. Öppna den här sidan på elevens dator för att se elevens framsteg.
     Byter eleven dator: skriv av framstegskoden här och läs in den på den nya datorn.</p>
     ${rows}
@@ -244,25 +287,39 @@ function renderTeacher(){
     m(id).querySelector("[data-n]").onclick=renderTeacher});
 }
 
+/* ---------- skriv en kod ---------- */
+function renderCode(){
+  if(can) speechSynthesis.cancel();
+  app.innerHTML = header("Skriv kod") + codeForm();
+  bindHeader(renderCode); bindCodeForm(openCode); $("#ci").focus();
+  if(st.read) say("Har du en kod? Skriv den här.","sv");
+}
+
 /* ---------- alla resor ---------- */
 function renderTrips(){
   if(can) speechSynthesis.cancel();
   const cur = my.findIndex(r=>!st.won[r.id]);
-  app.innerHTML = header(cur<0?"Alla resor klara!":"Alla resor") + `<div class="trips">${my.map((r,i)=>{
+  app.innerHTML = header(!my.length?"Extraövningar":cur<0?"Alla resor klara!":"Alla resor") + `<div class="trips">${my.map((r,i)=>{
     const won=!!st.won[r.id], open=unlocked(i);
     return `<button class="trip ${won?"won":i===cur?"now":""}" data-t="${i}" ${open?"":"disabled"}>
       <span class="n">${open?(won?STAR:i+1):LOCK}</span>
-      <span><b>${i+1}. ${esc(r.titel)}</b><small>${won?`Klar · kodord: ${esc(r.kod)}`:open?`${doneN(r)} av ${r.stopp.length} stopp klara`:"Låst – klara resan innan först"}</small></span></button>`}).join("")}</div>`;
+      <span><b>${i+1}. ${esc(r.titel)}</b><small>${won?`Klar · kodord: ${esc(r.kod)}`:open?`${doneN(r)} av ${r.stopp.length} stopp klara`:"Låst – klara resan innan först"}</small></span></button>`}).join("")}</div>
+  ${Object.keys(st.extra).length?`<h2 class="sec">Extraövningar</h2><div class="trips">${Object.entries(st.extra).map(([c,t])=>{const id="x-"+c, won=!!st.won[id];
+    return `<button class="trip ${won?"won":""}" data-x="${esc(c)}"><span class="n">${won?STAR:"+"}</span>
+      <span><b>${esc(t)}</b><small>Kod: ${esc(c.toUpperCase())} · ${won?"Klar":`${st.done[id]||0} stopp klara`}</small></span></button>`}).join("")}</div>`:""}
+  ${my.length?"":codeForm()}`;
   bindHeader(renderTrips);
+  app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>openCode(b.dataset.x));
+  if($("#cf")) bindCodeForm(openCode);
   app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>renderMap(+b.dataset.t));
 }
 
 /* ---------- kartan för en resa ---------- */
 let ri;
 function renderMap(i){
-  ri=i; R=my[i]; if(can) speechSynthesis.cancel();
+  ri=i; R = i<0 ? XR : my[i]; if(can) speechSynthesis.cancel();
   const n=doneN(R), all=n>=R.stopp.length, c=chunks(R);
-  app.innerHTML = header(`Resa ${i+1}: ${esc(R.titel)}`) + `
+  app.innerHTML = header(i<0 ? `Extraövning: ${esc(R.titel)}` : `Resa ${i+1}: ${esc(R.titel)}`) + `
   <p style="margin:0 0 4px;text-align:center">Klara varje stopp. Då får du en bokstav. ${spk("Klara varje stopp. Då får du en bokstav. Till sist får du kodordet.","sv")}</p>
   ${codeRow(R)}
   <div class="map">${R.stopp.map((s,k)=>{const d=k<n,now=k===n;
@@ -372,8 +429,8 @@ function levelDone(){
   st.done[R.id]=Math.max(doneN(R),lvl+1); save();
   const c=chunks(R)[lvl];
   app.innerHTML=`<div class="center"><h2 style="font-size:36px">Stopp ${lvl+1} klart!</h2>
-    <p style="margin:0">Du hittade ${c.length>1?"bokstäverna":"bokstaven"}: ${spk("Du hittade en bokstav. Bra jobbat!","sv")}</p>
-    <div class="big-l">${esc(c)}</div>${codeRow(R)}
+    ${c?`<p style="margin:0">Du hittade ${c.length>1?"bokstäverna":"bokstaven"}: ${spk("Du hittade en bokstav. Bra jobbat!","sv")}</p>
+    <div class="big-l">${esc(c)}</div>`:`<div class="big-l" style="color:var(--gold-ink)">${STAR}</div>`}${codeRow(R)}
     <button class="btn" id="back">Tillbaka till kartan</button></div>`;
   say("Bra jobbat!","sv"); $("#back").onclick=()=>renderMap(ri); $("#back").focus();
 }
@@ -392,7 +449,7 @@ function renderFinal(){
     else{$("#fm").style.color="var(--bad)";$("#fm").textContent="Titta på bokstäverna och försök igen."}};
 }
 function renderWin(){
-  const next = my[ri+1];
+  const next = ri<0 ? null : my[ri+1];
   app.innerHTML=`<div class="center"><svg viewBox="0 0 120 100" width="180" aria-hidden="true"><circle cx="60" cy="36" r="30" fill="var(--gold)" opacity=".5"/>
     <rect x="16" y="44" width="88" height="46" rx="6" fill="#9a5b2c"/><rect x="16" y="56" width="88" height="7" fill="#6f3f1c"/>
     <path d="M16 44a44 26 0 0 1 88 0Z" fill="#b86f36" transform="rotate(-25 16 44)"/></svg>
