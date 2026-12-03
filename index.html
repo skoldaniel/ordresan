@@ -133,10 +133,26 @@ const msg = h => app.innerHTML = `<div class="center">${h}</div>`;
 
 /* ---------- uppläsning ---------- */
 const can = "speechSynthesis" in window; let vEn=null, vSv=null;
-const pickV = ()=>{const v=speechSynthesis.getVoices();vEn=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;vSv=v.find(x=>/^sv/i.test(x.lang))||null};
+/* Röstval: helst en röst på datorn (localService), annars en nätröst. Engelska ord läses ALDRIG med svensk röst. */
+const best = (v,re) => v.find(x=>re.test(x.lang)&&x.localService) || v.find(x=>re.test(x.lang)) || null;
+const pickV = ()=>{const v=speechSynthesis.getVoices();vEn=best(v,/^en[-_]GB/i)||best(v,/^en/i);vSv=best(v,/^sv/i)};
 if(can){pickV();speechSynthesis.onvoiceschanged=pickV}
-function say(t,lang="en",queue=false){if(!can||!t)return;if(!queue)speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t),v=lang==="sv"?vSv:vEn;u.lang=v?v.lang:(lang==="sv"?"sv-SE":"en-GB");if(v)u.voice=v;u.rate=lang==="sv"?.95:.78;speechSynthesis.speak(u)}
+/* Chrome kan blanda ihop uppläsningar om en ny startas direkt efter ett avbrott.
+   Därför: avbryt, vänta en kort stund och läs bara upp det som fortfarande är aktuellt. */
+let sayTok=0; const keep=[];
+function hush(){ if(!can) return; sayTok++; speechSynthesis.cancel() }
+function say(t,lang="en",queue=false){
+  if(!can||!t) return;
+  if(!vEn&&!vSv) pickV();
+  if(!queue) hush();
+  const tok=sayTok;
+  setTimeout(()=>{ if(tok!==sayTok) return;
+    const u=new SpeechSynthesisUtterance(t), v=lang==="sv"?vSv:vEn;
+    u.lang = lang==="sv" ? "sv-SE" : (v ? v.lang : "en-GB"); if(v) u.voice=v;
+    u.rate = lang==="sv" ? .95 : .78;
+    keep.push(u); if(keep.length>10) keep.shift(); // håller kvar uppläsningen så att Chrome inte tappar den
+    speechSynthesis.speak(u) }, 150);
+}
 const spk = (t,lang="en",cls="")=>can?`<button type="button" class="spk ${cls}" data-say="${esc(t)}" data-lang="${lang}" aria-label="Lyssna">${SPK}</button>`:"";
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say,b.dataset.lang)});
 
@@ -240,7 +256,7 @@ async function openCode(c){
 
 /* ---------- start: gå direkt till aktuell resa ---------- */
 function home(){
-  applyBig(); if(can) speechSynthesis.cancel();
+  applyBig(); hush();
   const i = my.findIndex(r=>!st.won[r.id]);
   i<0 ? renderTrips() : renderMap(i);
 }
@@ -276,6 +292,8 @@ function renderTeacher(){
     Byter eleven dator: skriv av framstegskoden här och läs in den på den nya datorn.</p>
     ${rows}
     <div class="note"><p style="margin:0">Kodord: ${O.resor.map(r=>`${esc(r.titel)} = <b>${esc(r.kod)}</b>`).join(" · ")}</p>
+    <p style="margin:0 0 6px">Röster på den här datorn: engelska = <b>${can&&vEn?esc(vEn.name+" ("+vEn.lang+")"):"saknas"}</b> · svenska = <b>${can&&vSv?esc(vSv.name+" ("+vSv.lang+")"):"saknas"}</b>
+    ${can&&!vEn?'<br><span class="warn">Ingen engelsk röst hittades – då kan orden låta fel. Installera en engelsk röst i datorns inställningar eller använd Chrome.</span>':""}</p>
     ${O.resor.forEach(check)||""}${warn.length?`<p class="warn">${[...new Set(warn)].map(esc).join("<br>")}</p>`:`<p class="hint" style="margin:6px 0 0">Inga fel hittades i resefilerna.</p>`}</div>`;
   const m = id => app.querySelector(`[data-m="${CSS.escape(id)}"]`);
   app.querySelectorAll("[data-impb]").forEach(b=>b.onclick=()=>{const id=b.dataset.impb, s=stateFor(id);
@@ -289,7 +307,7 @@ function renderTeacher(){
 
 /* ---------- skriv en kod ---------- */
 function renderCode(){
-  if(can) speechSynthesis.cancel();
+  hush();
   app.innerHTML = header("Skriv kod") + codeForm();
   bindHeader(renderCode); bindCodeForm(openCode); $("#ci").focus();
   if(st.read) say("Har du en kod? Skriv den här.","sv");
@@ -297,7 +315,7 @@ function renderCode(){
 
 /* ---------- alla resor ---------- */
 function renderTrips(){
-  if(can) speechSynthesis.cancel();
+  hush();
   const cur = my.findIndex(r=>!st.won[r.id]);
   app.innerHTML = header(!my.length?"Extraövningar":cur<0?"Alla resor klara!":"Alla resor") + `<div class="trips">${my.map((r,i)=>{
     const won=!!st.won[r.id], open=unlocked(i);
@@ -317,7 +335,7 @@ function renderTrips(){
 /* ---------- kartan för en resa ---------- */
 let ri;
 function renderMap(i){
-  ri=i; R = i<0 ? XR : my[i]; if(can) speechSynthesis.cancel();
+  ri=i; R = i<0 ? XR : my[i]; hush();
   const n=doneN(R), all=n>=R.stopp.length, c=chunks(R);
   app.innerHTML = header(i<0 ? `Extraövning: ${esc(R.titel)}` : `Resa ${i+1}: ${esc(R.titel)}`) + `
   <p style="margin:0 0 4px;text-align:center">Klara varje stopp. Då får du en bokstav. ${spk("Klara varje stopp. Då får du en bokstav. Till sist får du kodordet.","sv")}</p>
