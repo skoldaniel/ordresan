@@ -9,7 +9,7 @@ const s = ORDRESAN.svg;
 ORDRESAN.add({
   id: "weather",
   titel: "Weather",
-  kod: "CLOUD",
+  kod: "CLOUDY",
   ord: {
     sun:   { sv: "sol",     bild: s('<circle cx="32" cy="32" r="11"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"/>') },
     rain:  { sv: "regn",    bild: s('<path d="M18 36a10 10 0 0 1 1-20 13 13 0 0 1 25 2 9 9 0 0 1 2 18Z"/><path d="M22 44l-3 8M32 44l-3 8M42 44l-3 8"/>') },
@@ -22,18 +22,28 @@ ORDRESAN.add({
     cold:  { sv: "kallt",   bild: s('<path d="M22 10a5 5 0 0 1 10 0v28a10 10 0 1 1-10 0Z"/><circle cx="27" cy="46" r="4" fill="currentColor"/><path d="M48 10v18M40 15l16 8M40 23l16-8"/>') }
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
-      { type: "listen", word: "sun",  opts: ["sun", "rain", "snow"] },
-      { type: "listen", word: "rain", opts: ["rain", "cold", "build"] },
-      { type: "listen", word: "snow", opts: ["snow", "shine", "melt"] },
-      { type: "listen", word: "melt", opts: ["melt", "build", "sun"] },
-      { type: "listen", word: "cold", opts: ["cold", "rainy", "sunny"] } ] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "sun" },
+      { type: "intro", word: "rain" },
+      { type: "intro", word: "snow" },
+      { type: "intro", word: "shine" },
+      { type: "intro", word: "melt" },
+      { type: "intro", word: "build" },
+      { type: "intro", word: "sunny" },
+      { type: "intro", word: "rainy" },
+      { type: "intro", word: "cold" } ] },
     { title: "Titta och välj", sv: "Vilket ord passar bilden?", tasks: [
       { type: "pick", word: "rainy", opts: ["rainy", "sunny", "cold"] },
       { type: "pick", word: "build", opts: ["build", "melt", "shine"] },
       { type: "pick", word: "shine", opts: ["shine", "snow", "rain"] },
       { type: "pick", word: "sunny", opts: ["sunny", "rainy", "snow"] },
       { type: "pick", word: "snow",  opts: ["snow", "sun", "cold"] } ] },
+    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
+      { type: "listen", word: "sun",  opts: ["sun", "rain", "snow"] },
+      { type: "listen", word: "rain", opts: ["rain", "cold", "build"] },
+      { type: "listen", word: "snow", opts: ["snow", "shine", "melt"] },
+      { type: "listen", word: "melt", opts: ["melt", "build", "sun"] },
+      { type: "listen", word: "cold", opts: ["cold", "rainy", "sunny"] } ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "sun" },
       { type: "letters", word: "snow" },

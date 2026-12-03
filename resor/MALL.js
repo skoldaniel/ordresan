@@ -4,7 +4,11 @@
    3. Lägg till filnamnet i resor.js.
    Den här filen används inte förrän den står i resor.js.
 
+   Rekommenderad ordning: först se och höra ordet (intro), sedan läsa (pick), sedan bara lyssna (listen).
+   Kodordet: lika många bokstäver som stopp, så ger varje stopp en bokstav.
+
    Uppgiftstyper:
+     intro    – visa ordet: bild, engelska, svenska, uppläsning (inget rätt/fel)  { type:"intro", word:"hat" }
      listen   – hör ordet, välj bild           { type:"listen",  word:"hat", opts:["hat","scarf","socks"] }
      pick     – se bilden, välj ord            { type:"pick",    word:"hat", opts:["hat","scarf","socks"] }
      letters  – bygg ordet av bokstäver        { type:"letters", word:"hat" }
@@ -18,17 +22,19 @@ const s = ORDRESAN.svg;
 ORDRESAN.add({
   id: "clothes",
   titel: "Clothes",
-  kod: "SCARF",
+  kod: "WINTER",
   ord: {
     hat:   { sv: "mössa" },
     scarf: { sv: "halsduk" },
     socks: { sv: "strumpor" }
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "hat", opts: ["hat", "scarf", "socks"] } ] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "hat" }, { type: "intro", word: "scarf" }, { type: "intro", word: "socks" } ] },
     { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
       { type: "pick", word: "scarf", opts: ["hat", "scarf", "socks"] } ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "hat", opts: ["hat", "scarf", "socks"] } ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "hat" } ] },
     { title: "Bygg meningen", sv: "Från svenska till engelska", tasks: [

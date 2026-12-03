@@ -4,7 +4,7 @@ const s = ORDRESAN.svg;
 ORDRESAN.add({
   id: "town",
   titel: "In Town",
-  kod: "TRAIN",
+  kod: "TICKET",
   ord: {
     shop: { sv: "affär",          bild: s('<path d="M10 24h44l-4-12H14Z"/><path d="M14 30v24h36V30"/><rect x="20" y="38" width="10" height="16"/><rect x="36" y="36" width="10" height="9"/><path d="M10 24c0 4 3 6 7 6s7-2 7-6c0 4 4 6 8 6s8-2 8-6c0 4 3 6 7 6s7-2 7-6"/>') },
     park: { sv: "park",           bild: s('<circle cx="20" cy="20" r="12"/><path d="M20 32v24"/><path d="M34 42h22M36 42v14M54 42v14M34 34h22v8"/><path d="M6 56h52"/>') },
@@ -17,18 +17,28 @@ ORDRESAN.add({
     nice: { sv: "fin, trevlig",   bild: s('<path d="M32 6l7.8 16.6 18.2 2-13.6 12.4 3.8 18L32 46l-16.2 9 3.8-18L6 24.6l18.2-2Z"/>') }
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
-      { type: "listen", word: "bus",  opts: ["bus", "shop", "park"] },
-      { type: "listen", word: "wait", opts: ["wait", "go", "buy"] },
-      { type: "listen", word: "slow", opts: ["slow", "fast", "nice"] },
-      { type: "listen", word: "shop", opts: ["shop", "park", "bus"] },
-      { type: "listen", word: "buy",  opts: ["buy", "wait", "go"] } ] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "shop" },
+      { type: "intro", word: "park" },
+      { type: "intro", word: "bus" },
+      { type: "intro", word: "buy" },
+      { type: "intro", word: "go" },
+      { type: "intro", word: "wait" },
+      { type: "intro", word: "fast" },
+      { type: "intro", word: "slow" },
+      { type: "intro", word: "nice" } ] },
     { title: "Titta och välj", sv: "Vilket ord passar bilden?", tasks: [
       { type: "pick", word: "park", opts: ["park", "shop", "bus"] },
       { type: "pick", word: "fast", opts: ["fast", "slow", "nice"] },
       { type: "pick", word: "go",   opts: ["go", "wait", "buy"] },
       { type: "pick", word: "nice", opts: ["nice", "slow", "fast"] },
       { type: "pick", word: "bus",  opts: ["bus", "park", "shop"] } ] },
+    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
+      { type: "listen", word: "bus",  opts: ["bus", "shop", "park"] },
+      { type: "listen", word: "wait", opts: ["wait", "go", "buy"] },
+      { type: "listen", word: "slow", opts: ["slow", "fast", "nice"] },
+      { type: "listen", word: "shop", opts: ["shop", "park", "bus"] },
+      { type: "listen", word: "buy",  opts: ["buy", "wait", "go"] } ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "bus" },
       { type: "letters", word: "shop" },

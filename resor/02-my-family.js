@@ -5,7 +5,7 @@ const face = m => s('<circle cx="32" cy="32" r="24"/>' + m);
 ORDRESAN.add({
   id: "family",
   titel: "My Family",
-  kod: "HEART",
+  kod: "FAMILY",
   ord: {
     mum:    { sv: "mamma",   bild: s('<circle cx="32" cy="18" r="9"/><path d="M22 24c-3-12 3-18 10-18s13 6 10 18"/><path d="M23 58l5-26h8l5 26Z"/>') },
     dad:    { sv: "pappa",   bild: s('<circle cx="32" cy="16" r="9"/><path d="M23 13c2-7 16-7 18 0"/><path d="M20 58V36a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v22"/><path d="M28 20c2 2 6 2 8 0"/>') },
@@ -18,18 +18,28 @@ ORDRESAN.add({
     tired:  { sv: "trött",   bild: face('<path d="M18 28h9M37 28h9M26 42h12"/><path d="M48 6h8l-8 8h8" stroke-width="2.5"/>') }
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
-      { type: "listen", word: "mum",  opts: ["mum", "dad", "sister"] },
-      { type: "listen", word: "love", opts: ["love", "hug", "help"] },
-      { type: "listen", word: "sad",  opts: ["sad", "happy", "tired"] },
-      { type: "listen", word: "dad",  opts: ["dad", "sister", "mum"] },
-      { type: "listen", word: "hug",  opts: ["hug", "love", "happy"] } ] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "mum" },
+      { type: "intro", word: "dad" },
+      { type: "intro", word: "sister" },
+      { type: "intro", word: "love" },
+      { type: "intro", word: "help" },
+      { type: "intro", word: "hug" },
+      { type: "intro", word: "happy" },
+      { type: "intro", word: "sad" },
+      { type: "intro", word: "tired" } ] },
     { title: "Titta och välj", sv: "Vilket ord passar bilden?", tasks: [
       { type: "pick", word: "sister", opts: ["sister", "mum", "dad"] },
       { type: "pick", word: "help",   opts: ["help", "hug", "love"] },
       { type: "pick", word: "happy",  opts: ["happy", "sad", "tired"] },
       { type: "pick", word: "tired",  opts: ["tired", "happy", "sad"] },
       { type: "pick", word: "mum",    opts: ["mum", "dad", "sister"] } ] },
+    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
+      { type: "listen", word: "mum",  opts: ["mum", "dad", "sister"] },
+      { type: "listen", word: "love", opts: ["love", "hug", "help"] },
+      { type: "listen", word: "sad",  opts: ["sad", "happy", "tired"] },
+      { type: "listen", word: "dad",  opts: ["dad", "sister", "mum"] },
+      { type: "listen", word: "hug",  opts: ["hug", "love", "happy"] } ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "mum" },
       { type: "letters", word: "dad" },
