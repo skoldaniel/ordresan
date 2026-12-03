@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "28. Play, Played, Played",
-  kod: "AGAIN",
+  kod: "MOVING",
   ord: {
     "opened": { sv: "öppnade", bild: e("🚪") },
     "closed": { sv: "stängde", bild: e("🔒") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "moved": { sv: "flyttade", bild: e("🚚") },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "carried", opts: ["carried", "collected", "opened"] },
-      { type: "listen", word: "shopped", opts: ["closed", "shopped", "moved"] },
-      { type: "listen", word: "opened", opts: ["jumped", "moved", "opened"] },
-      { type: "listen", word: "jumped", opts: ["landed", "collected", "jumped"] },
-      { type: "listen", word: "hurried", opts: ["hurried", "collected", "cleaned"] },
-      { type: "listen", word: "visited", opts: ["visited", "jumped", "moved"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "opened" },
+      { type: "intro", word: "closed" },
+      { type: "intro", word: "cleaned" },
+      { type: "intro", word: "collected" },
+      { type: "intro", word: "jumped" },
+      { type: "intro", word: "visited" },
+      { type: "intro", word: "carried" },
+      { type: "intro", word: "hurried" },
+      { type: "intro", word: "kissed" },
+      { type: "intro", word: "shopped" },
+      { type: "intro", word: "landed" },
+      { type: "intro", word: "moved" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "moved", opts: ["hurried", "moved", "closed"] },
-      { type: "pick", word: "collected", opts: ["collected", "closed", "carried"] },
-      { type: "pick", word: "landed", opts: ["landed", "visited", "hurried"] },
-      { type: "pick", word: "kissed", opts: ["carried", "jumped", "kissed"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "moved", opts: ["moved", "collected", "opened"] },
+      { type: "pick", word: "collected", opts: ["closed", "collected", "moved"] },
+      { type: "pick", word: "landed", opts: ["cleaned", "shopped", "landed"] },
+      { type: "pick", word: "kissed", opts: ["landed", "collected", "kissed"] },
       { type: "pick", word: "cleaned", opts: ["cleaned", "jumped", "collected"] },
-      { type: "pick", word: "closed", opts: ["kissed", "closed", "landed"] },
+      { type: "pick", word: "closed", opts: ["carried", "collected", "closed"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "carried", opts: ["hurried", "carried", "closed"] },
+      { type: "listen", word: "shopped", opts: ["shopped", "closed", "visited"] },
+      { type: "listen", word: "opened", opts: ["opened", "hurried", "shopped"] },
+      { type: "listen", word: "jumped", opts: ["hurried", "visited", "jumped"] },
+      { type: "listen", word: "hurried", opts: ["hurried", "collected", "cleaned"] },
+      { type: "listen", word: "visited", opts: ["hurried", "visited", "shopped"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "landed" },

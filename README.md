@@ -21,6 +21,15 @@ Ett ordspel i stil med Duolingo för elever som behöver tydlighet och repetitio
 4. Gå till **Settings → Pages**. Under *Branch* väljer du `main` och `/ (root)` och klickar på **Save**.
 5. Efter några minuter finns spelet på `https://DITTNAMN.github.io/ordresan/`.
 
+## Ordningen i en resa
+
+1. **Lär dig orden** – bild, engelskt ord, svenska och uppläsning. Inget rätt eller fel.
+2. **Titta och välj** – läsa ordet och koppla till bild.
+3. **Lyssna** – känna igen ordet bara genom att höra det.
+4. **Bygg ordet** · 5. **Bygg meningen** · 6. **Svara och skriv själv**
+
+Eleven har alltså alltid sett och hört ordet i skrift innan hen ska känna igen det bara genom att lyssna. Kodordet har lika många bokstäver som resan har stopp.
+
 ## Lägga till en ny resa
 
 1. Kopiera `resor/MALL.js`, döp om kopian (t.ex. `04-clothes.js`) och fyll i den. Du kan också be Claude göra filen.

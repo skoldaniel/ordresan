@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "24. I'm Singing in the Rain",
-  kod: "MUSIC",
+  kod: "SINGER",
   ord: {
     "singing": { sv: "sjunger", bild: e("🎤") },
     "reading": { sv: "läser", bild: e("📖") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "snowing": { sv: "snöar", bild: e("❄️") },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "sitting", opts: ["reading", "sitting", "snowing"] },
-      { type: "listen", word: "fishing", opts: ["eating", "snowing", "fishing"] },
-      { type: "listen", word: "eating", opts: ["fishing", "reading", "eating"] },
-      { type: "listen", word: "singing", opts: ["climbing", "laughing", "singing"] },
-      { type: "listen", word: "running", opts: ["sitting", "reading", "running"] },
-      { type: "listen", word: "climbing", opts: ["singing", "climbing", "laughing"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "singing" },
+      { type: "intro", word: "reading" },
+      { type: "intro", word: "sleeping" },
+      { type: "intro", word: "laughing" },
+      { type: "intro", word: "sitting" },
+      { type: "intro", word: "running" },
+      { type: "intro", word: "dancing" },
+      { type: "intro", word: "fishing" },
+      { type: "intro", word: "eating" },
+      { type: "intro", word: "drinking" },
+      { type: "intro", word: "climbing" },
+      { type: "intro", word: "snowing" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "reading", opts: ["running", "reading", "sleeping"] },
-      { type: "pick", word: "laughing", opts: ["laughing", "climbing", "snowing"] },
-      { type: "pick", word: "sleeping", opts: ["running", "snowing", "sleeping"] },
-      { type: "pick", word: "drinking", opts: ["laughing", "reading", "drinking"] },
-      { type: "pick", word: "dancing", opts: ["sleeping", "dancing", "snowing"] },
-      { type: "pick", word: "snowing", opts: ["snowing", "drinking", "laughing"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "reading", opts: ["sleeping", "reading", "snowing"] },
+      { type: "pick", word: "laughing", opts: ["eating", "snowing", "laughing"] },
+      { type: "pick", word: "sleeping", opts: ["eating", "reading", "sleeping"] },
+      { type: "pick", word: "drinking", opts: ["snowing", "sleeping", "drinking"] },
+      { type: "pick", word: "dancing", opts: ["sitting", "reading", "dancing"] },
+      { type: "pick", word: "snowing", opts: ["snowing", "singing", "climbing"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "sitting", opts: ["sitting", "dancing", "reading"] },
+      { type: "listen", word: "fishing", opts: ["fishing", "climbing", "laughing"] },
+      { type: "listen", word: "eating", opts: ["sitting", "snowing", "eating"] },
+      { type: "listen", word: "singing", opts: ["sitting", "sleeping", "singing"] },
+      { type: "listen", word: "running", opts: ["sleeping", "running", "snowing"] },
+      { type: "listen", word: "climbing", opts: ["laughing", "climbing", "sleeping"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "sitting" },

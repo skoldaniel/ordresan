@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "21. I Play, She Plays",
-  kod: "PLAYS",
+  kod: "PLAYER",
   ord: {
     "helps": { sv: "hjälper", bild: e("🤝") },
     "watches": { sv: "tittar på", bild: e("📺") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "washes": { sv: "tvättar", bild: e("🧼") },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "writes", opts: ["drives", "writes", "watches"] },
-      { type: "listen", word: "helps", opts: ["watches", "pays", "helps"] },
-      { type: "listen", word: "washes", opts: ["writes", "washes", "helps"] },
-      { type: "listen", word: "tells", opts: ["pays", "tells", "watches"] },
-      { type: "listen", word: "tries", opts: ["tries", "writes", "helps"] },
-      { type: "listen", word: "watches", opts: ["writes", "watches", "pays"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "helps" },
+      { type: "intro", word: "watches" },
+      { type: "intro", word: "drives" },
+      { type: "intro", word: "tries" },
+      { type: "intro", word: "travels" },
+      { type: "intro", word: "tells" },
+      { type: "intro", word: "speaks" },
+      { type: "intro", word: "pays" },
+      { type: "intro", word: "writes" },
+      { type: "intro", word: "cries" },
+      { type: "intro", word: "lives" },
+      { type: "intro", word: "washes" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "cries", opts: ["pays", "cries", "helps"] },
-      { type: "pick", word: "pays", opts: ["washes", "tries", "pays"] },
-      { type: "pick", word: "travels", opts: ["watches", "travels", "cries"] },
-      { type: "pick", word: "lives", opts: ["lives", "tells", "tries"] },
-      { type: "pick", word: "speaks", opts: ["travels", "speaks", "pays"] },
-      { type: "pick", word: "drives", opts: ["speaks", "drives", "writes"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "cries", opts: ["drives", "cries", "watches"] },
+      { type: "pick", word: "pays", opts: ["helps", "speaks", "pays"] },
+      { type: "pick", word: "travels", opts: ["travels", "writes", "lives"] },
+      { type: "pick", word: "lives", opts: ["pays", "writes", "lives"] },
+      { type: "pick", word: "speaks", opts: ["helps", "speaks", "pays"] },
+      { type: "pick", word: "drives", opts: ["drives", "watches", "helps"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "writes", opts: ["cries", "writes", "tells"] },
+      { type: "listen", word: "helps", opts: ["washes", "tries", "helps"] },
+      { type: "listen", word: "washes", opts: ["travels", "washes", "writes"] },
+      { type: "listen", word: "tells", opts: ["tells", "watches", "tries"] },
+      { type: "listen", word: "tries", opts: ["tries", "pays", "cries"] },
+      { type: "listen", word: "watches", opts: ["tries", "watches", "cries"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "cries" },

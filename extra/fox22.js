@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "22. The Robbery",
-  kod: "THIEF",
+  kod: "POLICE",
   ord: {
     "robber": { sv: "rånare", bild: e("🦹") },
     "mask": { sv: "mask", bild: e("🎭") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "quickly": { sv: "snabbt", bild: e("⚡") },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "shout", opts: ["shout", "prison", "robber"] },
-      { type: "listen", word: "mask", opts: ["shout", "bag", "mask"] },
-      { type: "listen", word: "prison", opts: ["prison", "catch", "scared"] },
-      { type: "listen", word: "brave", opts: ["shout", "chase", "brave"] },
-      { type: "listen", word: "chase", opts: ["chase", "shout", "brave"] },
-      { type: "listen", word: "catch", opts: ["catch", "brave", "robber"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "robber" },
+      { type: "intro", word: "mask" },
+      { type: "intro", word: "bag" },
+      { type: "intro", word: "steal" },
+      { type: "intro", word: "shout" },
+      { type: "intro", word: "scared" },
+      { type: "intro", word: "brave" },
+      { type: "intro", word: "run away" },
+      { type: "intro", word: "chase" },
+      { type: "intro", word: "catch" },
+      { type: "intro", word: "prison" },
+      { type: "intro", word: "quickly" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "scared", opts: ["chase", "shout", "scared"] },
-      { type: "pick", word: "quickly", opts: ["steal", "brave", "quickly"] },
-      { type: "pick", word: "run away", opts: ["shout", "run away", "prison"] },
-      { type: "pick", word: "robber", opts: ["bag", "run away", "robber"] },
-      { type: "pick", word: "steal", opts: ["shout", "steal", "quickly"] },
-      { type: "pick", word: "bag", opts: ["bag", "mask", "run away"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "scared", opts: ["robber", "quickly", "scared"] },
+      { type: "pick", word: "quickly", opts: ["steal", "quickly", "shout"] },
+      { type: "pick", word: "run away", opts: ["shout", "mask", "run away"] },
+      { type: "pick", word: "robber", opts: ["run away", "robber", "scared"] },
+      { type: "pick", word: "steal", opts: ["quickly", "steal", "scared"] },
+      { type: "pick", word: "bag", opts: ["bag", "quickly", "steal"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "shout", opts: ["shout", "catch", "brave"] },
+      { type: "listen", word: "mask", opts: ["catch", "mask", "scared"] },
+      { type: "listen", word: "prison", opts: ["prison", "catch", "brave"] },
+      { type: "listen", word: "brave", opts: ["quickly", "prison", "brave"] },
+      { type: "listen", word: "chase", opts: ["chase", "robber", "brave"] },
+      { type: "listen", word: "catch", opts: ["scared", "catch", "robber"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "catch" },

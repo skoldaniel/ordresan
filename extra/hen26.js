@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "26. Things at Home",
-  kod: "HOUSE",
+  kod: "WINDOW",
   ord: {
     "shower": { sv: "dusch", bild: e("🚿") },
     "fridge": { sv: "kylskåp", bild: e("🧊") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "chair": { sv: "stol", bild: e("🪑") },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "loudspeaker", opts: ["bookshelf", "loudspeaker", "chair"] },
-      { type: "listen", word: "armchair", opts: ["bookshelf", "armchair", "lamp"] },
-      { type: "listen", word: "frying pan", opts: ["tap", "frying pan", "loudspeaker"] },
-      { type: "listen", word: "lamp", opts: ["tap", "loudspeaker", "lamp"] },
-      { type: "listen", word: "toothbrush", opts: ["toothbrush", "lamp", "fridge"] },
-      { type: "listen", word: "fireplace", opts: ["chair", "fireplace", "tap"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "shower" },
+      { type: "intro", word: "fridge" },
+      { type: "intro", word: "frying pan" },
+      { type: "intro", word: "bookshelf" },
+      { type: "intro", word: "loudspeaker" },
+      { type: "intro", word: "armchair" },
+      { type: "intro", word: "toilet" },
+      { type: "intro", word: "toothbrush" },
+      { type: "intro", word: "lamp" },
+      { type: "intro", word: "fireplace" },
+      { type: "intro", word: "tap" },
+      { type: "intro", word: "chair" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "fridge", opts: ["fridge", "chair", "toothbrush"] },
-      { type: "pick", word: "shower", opts: ["shower", "bookshelf", "fridge"] },
-      { type: "pick", word: "toilet", opts: ["armchair", "fireplace", "toilet"] },
-      { type: "pick", word: "tap", opts: ["chair", "tap", "fridge"] },
-      { type: "pick", word: "bookshelf", opts: ["chair", "fireplace", "bookshelf"] },
-      { type: "pick", word: "chair", opts: ["toilet", "bookshelf", "chair"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "fridge", opts: ["loudspeaker", "fridge", "chair"] },
+      { type: "pick", word: "shower", opts: ["loudspeaker", "shower", "armchair"] },
+      { type: "pick", word: "toilet", opts: ["frying pan", "lamp", "toilet"] },
+      { type: "pick", word: "tap", opts: ["tap", "fridge", "lamp"] },
+      { type: "pick", word: "bookshelf", opts: ["shower", "fireplace", "bookshelf"] },
+      { type: "pick", word: "chair", opts: ["chair", "bookshelf", "shower"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "loudspeaker", opts: ["frying pan", "loudspeaker", "fireplace"] },
+      { type: "listen", word: "armchair", opts: ["frying pan", "fridge", "armchair"] },
+      { type: "listen", word: "frying pan", opts: ["toilet", "loudspeaker", "frying pan"] },
+      { type: "listen", word: "lamp", opts: ["lamp", "armchair", "tap"] },
+      { type: "listen", word: "toothbrush", opts: ["fridge", "loudspeaker", "toothbrush"] },
+      { type: "listen", word: "fireplace", opts: ["fireplace", "fridge", "chair"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "fridge" },

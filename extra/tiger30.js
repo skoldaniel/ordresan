@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "30. Oregelbundna verb",
-  kod: "STORY",
+  kod: "SPOKEN",
   ord: {
     "went": { sv: "gick, åkte", bild: e("🚶") },
     "saw": { sv: "såg", bild: e("👀") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "thought": { sv: "tänkte, trodde", bild: e("💭") },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "saw", opts: ["began", "broke", "saw"] },
-      { type: "listen", word: "found", opts: ["found", "began", "saw"] },
-      { type: "listen", word: "bought", opts: ["bought", "came", "found"] },
-      { type: "listen", word: "brought", opts: ["forgot", "broke", "brought"] },
-      { type: "listen", word: "broke", opts: ["broke", "brought", "forgot"] },
-      { type: "listen", word: "thought", opts: ["thought", "came", "brought"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "went" },
+      { type: "intro", word: "saw" },
+      { type: "intro", word: "took" },
+      { type: "intro", word: "gave" },
+      { type: "intro", word: "came" },
+      { type: "intro", word: "found" },
+      { type: "intro", word: "bought" },
+      { type: "intro", word: "broke" },
+      { type: "intro", word: "forgot" },
+      { type: "intro", word: "began" },
+      { type: "intro", word: "brought" },
+      { type: "intro", word: "thought" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "took", opts: ["came", "found", "took"] },
-      { type: "pick", word: "gave", opts: ["gave", "began", "saw"] },
-      { type: "pick", word: "went", opts: ["gave", "began", "went"] },
-      { type: "pick", word: "began", opts: ["forgot", "broke", "began"] },
-      { type: "pick", word: "came", opts: ["broke", "came", "brought"] },
-      { type: "pick", word: "forgot", opts: ["saw", "forgot", "broke"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "took", opts: ["came", "forgot", "took"] },
+      { type: "pick", word: "gave", opts: ["found", "gave", "saw"] },
+      { type: "pick", word: "went", opts: ["went", "thought", "bought"] },
+      { type: "pick", word: "began", opts: ["came", "thought", "began"] },
+      { type: "pick", word: "came", opts: ["came", "thought", "began"] },
+      { type: "pick", word: "forgot", opts: ["forgot", "came", "brought"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "saw", opts: ["gave", "came", "saw"] },
+      { type: "listen", word: "found", opts: ["saw", "found", "went"] },
+      { type: "listen", word: "bought", opts: ["took", "bought", "thought"] },
+      { type: "listen", word: "brought", opts: ["thought", "began", "brought"] },
+      { type: "listen", word: "broke", opts: ["found", "broke", "began"] },
+      { type: "listen", word: "thought", opts: ["saw", "thought", "broke"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "found" },

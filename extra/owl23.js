@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "23. The Greeting",
-  kod: "HELLO",
+  kod: "LETTER",
   ord: {
     "postcard": { sv: "vykort", bild: e("💌") },
     "stamp": { sv: "frimärke", bild: e("🏷️") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "best wishes": { sv: "hälsningar" },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "next week", opts: ["next week", "stamp", "hope"] },
-      { type: "listen", word: "lovely", opts: ["lovely", "hope", "tomorrow"] },
-      { type: "listen", word: "yesterday", opts: ["holiday", "postcard", "yesterday"] },
-      { type: "listen", word: "hope", opts: ["lovely", "holiday", "hope"] },
-      { type: "listen", word: "send", opts: ["interesting", "send", "next week"] },
-      { type: "listen", word: "interesting", opts: ["next week", "send", "interesting"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "postcard" },
+      { type: "intro", word: "stamp" },
+      { type: "intro", word: "send" },
+      { type: "intro", word: "holiday" },
+      { type: "intro", word: "capital" },
+      { type: "intro", word: "yesterday" },
+      { type: "intro", word: "tomorrow" },
+      { type: "intro", word: "next week" },
+      { type: "intro", word: "interesting" },
+      { type: "intro", word: "lovely" },
+      { type: "intro", word: "hope" },
+      { type: "intro", word: "best wishes" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "holiday", opts: ["interesting", "hope", "holiday"] },
-      { type: "pick", word: "tomorrow", opts: ["interesting", "best wishes", "tomorrow"] },
-      { type: "pick", word: "best wishes", opts: ["best wishes", "holiday", "capital"] },
-      { type: "pick", word: "postcard", opts: ["holiday", "postcard", "next week"] },
-      { type: "pick", word: "stamp", opts: ["interesting", "stamp", "holiday"] },
-      { type: "pick", word: "capital", opts: ["capital", "lovely", "yesterday"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "holiday", opts: ["holiday", "stamp", "interesting"] },
+      { type: "pick", word: "tomorrow", opts: ["tomorrow", "best wishes", "lovely"] },
+      { type: "pick", word: "best wishes", opts: ["best wishes", "lovely", "tomorrow"] },
+      { type: "pick", word: "postcard", opts: ["tomorrow", "postcard", "interesting"] },
+      { type: "pick", word: "stamp", opts: ["stamp", "next week", "interesting"] },
+      { type: "pick", word: "capital", opts: ["interesting", "send", "capital"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "next week", opts: ["send", "next week", "hope"] },
+      { type: "listen", word: "lovely", opts: ["yesterday", "hope", "lovely"] },
+      { type: "listen", word: "yesterday", opts: ["yesterday", "lovely", "stamp"] },
+      { type: "listen", word: "hope", opts: ["lovely", "capital", "hope"] },
+      { type: "listen", word: "send", opts: ["capital", "send", "yesterday"] },
+      { type: "listen", word: "interesting", opts: ["interesting", "hope", "next week"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "holiday" },

@@ -6,7 +6,7 @@
 const s = ORDRESAN.svg;
 ORDRESAN.add({
   titel: "Clothes – stavning",
-  kod: "SMILE",
+  kod: "WINTER",
   ord: {
     hat:    { sv: "mössa",    bild: s('<path d="M14 44a18 22 0 0 1 36 0Z"/><rect x="10" y="44" width="44" height="10" rx="3"/><circle cx="32" cy="15" r="5"/>') },
     scarf:  { sv: "halsduk",  bild: s('<path d="M12 14c10 6 30 6 40 0v10c-10 6-30 6-40 0Z"/><path d="M36 28v24h10V26"/><path d="M38 52v5M42 52v5"/>') },
@@ -16,16 +16,23 @@ ORDRESAN.add({
     shoes:  { sv: "skor",     bild: s('<path d="M6 46V30l12-2c4 6 10 8 16 8 10 0 20 4 24 10v4H6Z"/><path d="M6 50h52M22 30l4 6M28 31l3 5"/>') }
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
-      { type: "listen", word: "hat",    opts: ["hat", "scarf", "socks"] },
-      { type: "listen", word: "gloves", opts: ["gloves", "jacket", "shoes"] },
-      { type: "listen", word: "socks",  opts: ["socks", "shoes", "hat"] },
-      { type: "listen", word: "jacket", opts: ["jacket", "scarf", "gloves"] } ] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "hat" },
+      { type: "intro", word: "scarf" },
+      { type: "intro", word: "gloves" },
+      { type: "intro", word: "jacket" },
+      { type: "intro", word: "socks" },
+      { type: "intro", word: "shoes" } ] },
     { title: "Titta och välj", sv: "Vilket ord passar bilden?", tasks: [
       { type: "pick", word: "scarf",  opts: ["scarf", "socks", "shoes"] },
       { type: "pick", word: "shoes",  opts: ["shoes", "socks", "hat"] },
       { type: "pick", word: "gloves", opts: ["gloves", "jacket", "scarf"] },
       { type: "pick", word: "hat",    opts: ["hat", "shoes", "jacket"] } ] },
+    { title: "Lyssna", sv: "Hör ordet och välj bild", tasks: [
+      { type: "listen", word: "hat",    opts: ["hat", "scarf", "socks"] },
+      { type: "listen", word: "gloves", opts: ["gloves", "jacket", "shoes"] },
+      { type: "listen", word: "socks",  opts: ["socks", "shoes", "hat"] },
+      { type: "listen", word: "jacket", opts: ["jacket", "scarf", "gloves"] } ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "hat" },
       { type: "letters", word: "socks" },

@@ -147,12 +147,19 @@ function say(t,lang="en",queue=false){
   if(!queue) hush();
   const tok=sayTok;
   setTimeout(()=>{ if(tok!==sayTok) return;
-    const u=new SpeechSynthesisUtterance(t), v=lang==="sv"?vSv:vEn;
-    u.lang = lang==="sv" ? "sv-SE" : (v ? v.lang : "en-GB"); if(v) u.voice=v;
-    u.rate = lang==="sv" ? .95 : .78;
-    keep.push(u); if(keep.length>10) keep.shift(); // håller kvar uppläsningen så att Chrome inte tappar den
-    speechSynthesis.speak(u) }, 150);
+    if(t!==PAUS) speechSynthesis.speak(mk(".",lang,0));   // tyst uppvärmning: ljudet hinner starta, så början av ordet inte försvinner
+    speechSynthesis.speak(t===PAUS ? mk(". . .",lang,0) : mk(t,lang,1)) }, 150);
 }
+const PAUS = "\u0000paus";
+function mk(t,lang,vol){
+  const u=new SpeechSynthesisUtterance(t), v=lang==="sv"?vSv:vEn;
+  u.lang = lang==="sv" ? "sv-SE" : (v ? v.lang : "en-GB"); if(v) u.voice=v;
+  u.rate = lang==="sv" ? .95 : .78; u.volume = vol;
+  keep.push(u); if(keep.length>12) keep.shift(); // håller kvar uppläsningen så att Chrome inte tappar den
+  return u;
+}
+/* uttal: ett ord kan ha ett eget uttal i resefilen, t.ex. grocer's → "the grocer's" */
+const uw = w => (R && R.ord && R.ord[w] && R.ord[w].uttal) || w;
 const spk = (t,lang="en",cls="")=>can?`<button type="button" class="spk ${cls}" data-say="${esc(t)}" data-lang="${lang}" aria-label="Lyssna">${SPK}</button>`:"";
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say,b.dataset.lang)});
 
@@ -355,11 +362,12 @@ function renderMap(i){
 
 /* ---------- ett stopp ---------- */
 let queue, retried, solved, total, lvl;
-function startLevel(k){lvl=k;queue=R.stopp[k].tasks.map((t,j)=>({...t,k:j}));retried=new Set();solved=0;total=queue.length;nextTask()}
-const INSTR = {listen:"Lyssna. Klicka på rätt bild.",pick:"Vilket ord passar till bilden?",letters:"Bygg ordet. Klicka på bokstäverna i rätt ordning.",
+function startLevel(k){lastType="";lvl=k;queue=R.stopp[k].tasks.map((t,j)=>({...t,k:j}));retried=new Set();solved=0;total=queue.length;nextTask()}
+const INSTR = {intro:"Titta och lyssna. Säg ordet högt.",listen:"Lyssna. Klicka på rätt bild.",pick:"Vilket ord passar till bilden?",letters:"Bygg ordet. Klicka på bokstäverna i rätt ordning.",
   sentence:"Bygg meningen på engelska.",answer:"Svara på frågan. Bygg svaret.",write:"Skriv ordet på engelska."};
 const strip = s => s.replace(/[.?!]$/,"");
 
+let lastType="";
 function nextTask(){
   if(!queue.length) return levelDone();
   const t=queue.shift(), ins=t.instr||INSTR[t.type]||"";
@@ -368,23 +376,36 @@ function nextTask(){
   <div class="stage" id="stage"></div>
   <div class="foot" id="foot"><div class="fmsg" id="fmsg"></div><button class="btn" id="go" disabled>Kolla</button></div>`;
   $("#quit").onclick=()=>{document.onkeydown=null;renderMap(ri)};
-  if(st.read) say(ins,"sv");
+  if(st.read && !(t.type==="intro" && lastType==="intro")) say(ins,"sv"); // instruktionen läses inte om vid varje ordkort
+  lastType=t.type;
   const stage=$("#stage"), go=$("#go"), ready=v=>go.disabled=!v;
   let checkFn=()=>false, correct="", almost=false;
+
+  if(t.type==="intro"){ // Lär dig orden: inget rätt eller fel
+    const o=R.ord[t.word]||{};
+    stage.innerHTML=`<div class="pic" style="width:170px;height:170px">${ic(t.word,140)}</div>
+      <div class="say" style="font-size:44px;line-height:1.1">${esc(t.word)} ${spk(uw(t.word))}</div>
+      <div style="font-size:24px;color:var(--soft)">= ${esc(o.sv||"")}</div>`;
+    say(uw(t.word),"en",true);
+    go.textContent="Nästa"; ready(1);
+    go.onclick=()=>{ solved++; nextTask() };
+    document.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go.click()}};
+    return;
+  }
 
   if(t.type==="listen"||t.type==="pick"){
     const opts=shuffle(t.opts); let sel=null; correct=t.word;
     stage.innerHTML = t.type==="listen"
-      ? `${spk(t.word,"en","huge")}<div class="opts">${opts.map((o,j)=>`<button class="opt" data-o="${esc(o)}" aria-pressed="false" aria-label="Svar ${j+1}">${ic(o,90)}</button>`).join("")}</div>`
+      ? `${spk(uw(t.word),"en","huge")}<div class="opts">${opts.map((o,j)=>`<button class="opt" data-o="${esc(o)}" aria-pressed="false" aria-label="Svar ${j+1}">${ic(o,90)}</button>`).join("")}</div>`
       : `<div class="pic">${ic(t.word,110)}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join("")}</div>`;
-    if(t.type==="listen") say(t.word,"en",true);
-    stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{sel=b.dataset.o;stage.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));if(t.type==="pick")say(sel);ready(1)});
+    if(t.type==="listen"){ say(uw(t.word),"en",true); say(PAUS,"en",true); say(uw(t.word),"en",true) } // ordet två gånger
+    stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{sel=b.dataset.o;stage.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));if(t.type==="pick")say(uw(sel));ready(1)});
     checkFn=()=>{stage.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===t.word)x.classList.add("ok");else if(x.dataset.o===sel)x.classList.add("no")});return sel===t.word};
   }
 
   if(t.type==="letters"){
     const letters=t.word.split(""), tiles=mix(letters), pk=[]; correct=t.word;
-    stage.innerHTML=`<div class="pic">${ic(t.word,110)}</div><div class="say">${esc(R.ord[t.word]?R.ord[t.word].sv:"")} ${spk(t.word)}</div><div class="slots" id="sl"></div><div class="bank" id="bk"></div>`;
+    stage.innerHTML=`<div class="pic">${ic(t.word,110)}</div><div class="say">${esc(R.ord[t.word]?R.ord[t.word].sv:"")} ${spk(uw(t.word))}</div><div class="slots" id="sl"></div><div class="bank" id="bk"></div>`;
     const draw=()=>{$("#sl").innerHTML=letters.map((_,j)=>`<button class="slot" data-s="${j}">${pk[j]!==undefined?esc(tiles[pk[j]]):""}</button>`).join("");
       $("#bk").innerHTML=tiles.map((c,j)=>`<button class="tile" data-t="${j}" ${pk.includes(j)?"disabled":""}>${esc(c)}</button>`).join("");ready(pk.length===letters.length)};
     draw();
@@ -431,7 +452,7 @@ function nextTask(){
     if(ok){solved++;fm.innerHTML=almost?`Nästan perfekt!<span>Så här stavas det: <b>${esc(correct)}</b></span>`:["Rätt!","Snyggt!","Bra jobbat!","Ja, precis!"][Math.floor(Math.random()*4)]}
     else{fm.innerHTML=`Inte riktigt.<span>Rätt svar: <b>${esc(correct)}</b>${retried.has(t.k)?"":" · Vi tar den igen snart."}</span>`;
       if(!retried.has(t.k)){retried.add(t.k);queue.push(t)}else solved++}
-    say(correct);
+    say(uw(correct));
     $(".bar i").style.width=solved/total*100+"%";
     phase="next";go.textContent="Fortsätt";go.disabled=false;go.focus();
   };

@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "27. Did I Win?",
-  kod: "GOALS",
+  kod: "WINNER",
   ord: {
     "win": { sv: "vinna", bild: e("🏆") },
     "lose": { sv: "förlora", bild: e("👎") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "will": { sv: "ska, kommer att" },
   },
   stopp: [
-    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "team", opts: ["lose", "will", "team"] },
-      { type: "listen", word: "will", opts: ["match", "win", "will"] },
-      { type: "listen", word: "lose", opts: ["film", "race", "lose"] },
-      { type: "listen", word: "email", opts: ["team", "must", "email"] },
-      { type: "listen", word: "race", opts: ["match", "race", "lose"] },
-      { type: "listen", word: "match", opts: ["must", "match", "win"] },
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "win" },
+      { type: "intro", word: "lose" },
+      { type: "intro", word: "race" },
+      { type: "intro", word: "medal" },
+      { type: "intro", word: "prize" },
+      { type: "intro", word: "team" },
+      { type: "intro", word: "match" },
+      { type: "intro", word: "film" },
+      { type: "intro", word: "email" },
+      { type: "intro", word: "can" },
+      { type: "intro", word: "must" },
+      { type: "intro", word: "will" },
     ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "win", opts: ["win", "must", "email"] },
-      { type: "pick", word: "medal", opts: ["team", "lose", "medal"] },
-      { type: "pick", word: "can", opts: ["film", "can", "race"] },
-      { type: "pick", word: "prize", opts: ["prize", "match", "will"] },
-      { type: "pick", word: "film", opts: ["film", "race", "email"] },
-      { type: "pick", word: "must", opts: ["medal", "must", "email"] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "win", opts: ["team", "will", "win"] },
+      { type: "pick", word: "medal", opts: ["lose", "medal", "can"] },
+      { type: "pick", word: "can", opts: ["can", "win", "film"] },
+      { type: "pick", word: "prize", opts: ["email", "can", "prize"] },
+      { type: "pick", word: "film", opts: ["film", "race", "can"] },
+      { type: "pick", word: "must", opts: ["must", "lose", "email"] },
+    ] },
+    { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
+      { type: "listen", word: "team", opts: ["win", "team", "must"] },
+      { type: "listen", word: "will", opts: ["film", "will", "race"] },
+      { type: "listen", word: "lose", opts: ["medal", "lose", "match"] },
+      { type: "listen", word: "email", opts: ["email", "team", "win"] },
+      { type: "listen", word: "race", opts: ["email", "race", "team"] },
+      { type: "listen", word: "match", opts: ["win", "must", "match"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "lose" },

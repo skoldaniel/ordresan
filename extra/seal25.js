@@ -3,7 +3,7 @@
 const e = c => '<svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="51" font-size="46" text-anchor="middle">' + c + '</text></svg>';
 ORDRESAN.add({
   titel: "25. Do & Does",
-  kod: "DAILY",
+  kod: "SCHOOL",
   ord: {
     "get up": { sv: "går upp", bild: e("⏰") },
     "have breakfast": { sv: "äter frukost", bild: e("🥣") },
@@ -19,21 +19,35 @@ ORDRESAN.add({
     "answer": { sv: "svar, svara", bild: e("💬") },
   },
   stopp: [
+    { title: "Lär dig orden", sv: "Titta, lyssna och säg orden", tasks: [
+      { type: "intro", word: "get up" },
+      { type: "intro", word: "have breakfast" },
+      { type: "intro", word: "go to bed" },
+      { type: "intro", word: "brush your teeth" },
+      { type: "intro", word: "every day" },
+      { type: "intro", word: "always" },
+      { type: "intro", word: "often" },
+      { type: "intro", word: "sometimes" },
+      { type: "intro", word: "never" },
+      { type: "intro", word: "usually" },
+      { type: "intro", word: "question" },
+      { type: "intro", word: "answer" },
+    ] },
+    { title: "Titta och välj", sv: "Läs och välj rätt ord", tasks: [
+      { type: "pick", word: "question", opts: ["go to bed", "question", "never"] },
+      { type: "pick", word: "sometimes", opts: ["get up", "question", "sometimes"] },
+      { type: "pick", word: "every day", opts: ["every day", "go to bed", "brush your teeth"] },
+      { type: "pick", word: "brush your teeth", opts: ["answer", "go to bed", "brush your teeth"] },
+      { type: "pick", word: "get up", opts: ["get up", "brush your teeth", "answer"] },
+      { type: "pick", word: "often", opts: ["have breakfast", "question", "often"] },
+    ] },
     { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
       { type: "listen", word: "never", opts: ["have breakfast", "never", "question"] },
-      { type: "listen", word: "have breakfast", opts: ["go to bed", "usually", "have breakfast"] },
-      { type: "listen", word: "usually", opts: ["usually", "go to bed", "brush your teeth"] },
-      { type: "listen", word: "always", opts: ["answer", "have breakfast", "always"] },
-      { type: "listen", word: "answer", opts: ["answer", "have breakfast", "usually"] },
-      { type: "listen", word: "go to bed", opts: ["every day", "question", "go to bed"] },
-    ] },
-    { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
-      { type: "pick", word: "question", opts: ["go to bed", "question", "never"] },
-      { type: "pick", word: "sometimes", opts: ["brush your teeth", "sometimes", "question"] },
-      { type: "pick", word: "every day", opts: ["brush your teeth", "question", "every day"] },
-      { type: "pick", word: "brush your teeth", opts: ["never", "brush your teeth", "get up"] },
-      { type: "pick", word: "get up", opts: ["every day", "get up", "have breakfast"] },
-      { type: "pick", word: "often", opts: ["often", "brush your teeth", "answer"] },
+      { type: "listen", word: "have breakfast", opts: ["never", "question", "have breakfast"] },
+      { type: "listen", word: "usually", opts: ["brush your teeth", "usually", "get up"] },
+      { type: "listen", word: "always", opts: ["have breakfast", "always", "get up"] },
+      { type: "listen", word: "answer", opts: ["answer", "sometimes", "get up"] },
+      { type: "listen", word: "go to bed", opts: ["every day", "go to bed", "brush your teeth"] },
     ] },
     { title: "Bygg ordet", sv: "Sätt bokstäverna i rätt ordning", tasks: [
       { type: "letters", word: "question" },
