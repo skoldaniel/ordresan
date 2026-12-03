@@ -20,17 +20,17 @@ ORDRESAN.add({
   },
   stopp: [
     { title: "Lyssna", sv: "Hör ordet och välj", tasks: [
-      { type: "listen", word: "sea", opts: ["Australia", "island", "sea"] },
-      { type: "listen", word: "mountain", opts: ["sea", "mountain", "North America"] },
-      { type: "listen", word: "Europe", opts: ["country", "sea", "Europe"] },
-      { type: "listen", word: "ocean", opts: ["mountain", "ocean", "sea"] },
-      { type: "listen", word: "North America", opts: ["mountain", "North America", "South America"] },
+      { type: "listen", word: "sea", opts: ["mountain", "Australia", "sea"] },
+      { type: "listen", word: "mountain", opts: ["mountain", "Africa", "sea"] },
+      { type: "listen", word: "Europe", opts: ["island", "sea", "Europe"] },
+      { type: "listen", word: "ocean", opts: ["country", "ocean", "mountain"] },
+      { type: "listen", word: "North America", opts: ["island", "North America", "Australia"] },
       { type: "listen", word: "Africa", opts: ["mountain", "Africa", "North America"] },
     ] },
     { title: "Titta och välj", sv: "Vilket ord passar?", tasks: [
       { type: "pick", word: "country", opts: ["country", "mountain", "sea"] },
       { type: "pick", word: "island", opts: ["island", "Australia", "Africa"] },
-      { type: "pick", word: "South America", opts: ["ocean", "Asia", "South America"] },
+      { type: "pick", word: "South America", opts: ["sea", "Asia", "South America"] },
       { type: "pick", word: "Australia", opts: ["Africa", "sea", "Australia"] },
       { type: "pick", word: "Asia", opts: ["Australia", "river", "Asia"] },
       { type: "pick", word: "river", opts: ["Australia", "North America", "river"] },
